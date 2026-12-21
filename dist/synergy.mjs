@@ -1,9 +1,9 @@
 export const SYNERGY_NETWORK = Object.freeze({
-  name: 'Synergy Testnet v3',
-  slug: 'synergy-testnet-v3',
-  chainId: 1266,
-  hexChainId: '0x4f2',
-  rpcUrl: 'https://testnet-core-rpc.synergy-network.io',
+  name: 'Synergy Testnet',
+  slug: 'synergy-testnet',
+  chainId: 9969,
+  hexChainId: '0x26f1',
+  rpcUrl: 'https://testnet-core-rpc1.synergy-network.io/rpc/native',
 });
 
 function readChainId(value) {
@@ -41,7 +41,7 @@ export async function checkSynergyNetwork({ fetcher = globalThis.fetch } = {}) {
       return { status: 'wrong-chain', chainId, message: `RPC returned chain ${chainId}. Expected ${SYNERGY_NETWORK.chainId}.` };
     }
 
-    return { status: 'verified', chainId, message: 'Testnet RPC verified chain 1266.' };
+    return { status: 'verified', chainId, message: 'Testnet RPC verified chain 9969.' };
   } catch {
     return unavailable;
   }

@@ -20,12 +20,12 @@ test('requests only the chain ID using a CORS-safelisted request', async () => {
       assert.deepEqual(JSON.parse(options.body), {
         jsonrpc: '2.0', id: 1, method: 'synergy_getChainId', params: [],
       });
-      return fetchResponse(rpcResponse('0x4f2'))();
+      return fetchResponse(rpcResponse('0x26f1'))();
     },
   });
 
   assert.equal(status.status, 'verified');
-  assert.equal(status.chainId, 1266);
+  assert.equal(status.chainId, 9969);
 });
 
 test('separates a verified wrong chain from an unavailable response', async () => {
@@ -34,10 +34,10 @@ test('separates a verified wrong chain from an unavailable response', async () =
   assert.equal(wrongChain.chainId, 3);
 
   const invalidReplies = [
-    { ...rpcResponse(1266), id: 2 },
-    { ...rpcResponse(1266), error: { code: -32001 } },
-    rpcResponse('1266.0'),
-    rpcResponse({ chainId: 1266 }),
+    { ...rpcResponse(9969), id: 2 },
+    { ...rpcResponse(9969), error: { code: -32001 } },
+    rpcResponse('9969.0'),
+    rpcResponse({ chainId: 9969 }),
     null,
   ];
   for (const reply of invalidReplies) {
